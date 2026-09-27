@@ -13,7 +13,7 @@
           <div class="brand-mark" aria-hidden="true">読</div>
           <div>
             <p class="brand-name">English Reading Coach</p>
-            <p class="brand-sub">中学生の英語長文読解</p>
+            <p class="brand-sub">英語の語順のまま、チャンクで読む</p>
           </div>
         </div>
 
@@ -28,66 +28,62 @@
         </section>
 
         <section class="panel compact">
-          <h2>今回の狙い</h2>
-          <ul class="focus-list" id="focusList"></ul>
+          <h2>いちばん大事なこと</h2>
+          <p class="key-note">
+            <strong>③チャンクで区切る</strong> × <strong>⑦チャンクごとに音読</strong>。
+            この組み合わせで「英語を英語の順番で理解する回路」ができていきます。
+          </p>
+          <button class="link-button" id="guideButton" type="button">8ステップの読み方ガイド</button>
         </section>
       </aside>
 
       <main class="workspace">
         <header class="topbar">
           <div>
-            <p class="eyebrow" id="lessonLevel">中1 基礎</p>
-            <h1 id="lessonTitle">読み方を選んで始めましょう</h1>
+            <p class="eyebrow" id="lessonLevel"></p>
+            <h1 id="lessonTitle"></h1>
           </div>
           <div class="score-pill" aria-live="polite">
-            <span>スキル</span>
-            <strong id="skillScore">0%</strong>
+            <span>ステップ達成</span>
+            <strong id="stepScore">0 / 8</strong>
           </div>
         </header>
 
-        <section class="strategy-strip" id="strategyStrip" aria-label="読解ストラテジー"></section>
+        <nav class="stepper" id="stepper" aria-label="8つのステップ"></nav>
 
         <div class="learning-grid">
           <article class="reader-area">
             <div class="reader-toolbar">
               <div>
-                <p class="section-kicker">本文</p>
-                <h2 id="passageHeading"></h2>
+                <p class="section-kicker" id="readerKicker">本文</p>
+                <h2 id="readerHeading"></h2>
               </div>
-              <button class="ghost-button" id="resetButton" type="button" title="解答をリセット">
-                ↻
-              </button>
             </div>
             <div class="passage" id="passage"></div>
           </article>
 
           <aside class="coach-area">
-            <section class="mission-card">
-              <div class="mission-head">
-                <p class="section-kicker">ミッション</p>
-                <span id="missionProgress">1 / 4</span>
-              </div>
-              <h2 id="missionTitle"></h2>
-              <div class="strategy-note" id="strategyNote"></div>
-              <p id="missionPrompt"></p>
-              <div class="answer-area" id="answerArea"></div>
-              <div class="coach-actions">
-                <button class="primary-button" id="checkButton" type="button">答え合わせ</button>
-                <button class="secondary-button" id="nextButton" type="button">次へ</button>
-              </div>
-              <div class="feedback" id="feedback" aria-live="polite"></div>
-            </section>
-
-            <section class="result-card" id="resultCard" hidden>
-              <p class="section-kicker">結果</p>
-              <h2 id="resultTitle"></h2>
-              <div class="skill-breakdown" id="skillBreakdown"></div>
-              <p class="result-note" id="resultNote"></p>
-            </section>
+            <section class="mission-card" id="coach" aria-live="polite"></section>
           </aside>
         </div>
       </main>
     </div>
+
+    <dialog class="guide-dialog" id="guideDialog">
+      <div class="guide-head">
+        <h2>英文が読めるようになる 8ステップ</h2>
+        <button class="ghost-button" id="guideClose" type="button" aria-label="閉じる">×</button>
+      </div>
+      <p>
+        中学生が英文を理解できるようになるには、<strong>「英語の語順のまま、意味のかたまりごとに読む」</strong>習慣をつけることが一番の近道です。
+        日本語に全訳してから理解する読み方だと、文が長くなった途端に止まってしまうからです。
+      </p>
+      <ol class="guide-list" id="guideList"></ol>
+      <p class="guide-key">
+        特に大事なのは <strong>3</strong> と <strong>7</strong> の組み合わせです。チャンクで読んだ英文を、チャンクごとに音読させることで、
+        「英語を英語の順番で理解する回路」ができていきます。
+      </p>
+    </dialog>
 
     <script src="app.js"></script>
   </body>
